@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALMA - Tu Asistente Emocional</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="logo" onclick="goToHome()">
+            <img src="40x40.png" alt="ALMA Logo" class="logo-image" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';">
+            <div class="logo-emoji" style="display: none;">🧠</div>
+            ALMA
+        </div>
+        
+        <div class="header-actions">
+            <div class="back-button" onclick="goToHome()">
+                ← Volver a temas
+            </div>
+            <button class="header-btn" onclick="toggleTheme()">
+                <span class="theme-icon">🌙</span>
+                Modo
+            </button>
+            <button class="header-btn psychologist-btn" onclick="openPsychologist()">
+                Psicólogo en línea
+            </button>
+            <button class="header-btn" onclick="openRegister()">
+                Registrarse
+            </button>
+        </div>
+    </div>
+
+    <!-- Landing Page -->
+    <div class="landing-page" id="landingPage">
+        <div class="hero-section">
+            <h1 class="hero-title">Bienvenido a ALMA</h1>
+            <p class="hero-subtitle">Tu compañero de bienestar emocional</p>
+            <p class="hero-description">
+                Selecciona el área en la que te gustaría recibir apoyo. Cada espacio está diseñado específicamente 
+                para brindarte las herramientas y el acompañamiento que necesitas en tu momento actual.
+            </p>
+        </div>
+
+        <div class="topics-grid">
+            <!-- ANSIEDAD - ÚNICO FUNCIONAL -->
+            <div class="topic-card" onclick="openAnxietyChat()">
+                <span class="topic-icon">🌱</span>
+                <h3 class="topic-title">Manejo de Ansiedad</h3>
+                <p class="topic-description">Especialista en todos los tipos de ansiedad: social, laboral, nocturna, ataques de pánico y más.</p>
+                <p class="topic-preview">"Cuéntame qué tipo de ansiedad sientes..."</p>
+            </div>
+
+            <!-- PRÓXIMAMENTE -->
+            <div class="topic-card" onclick="showComingSoon('estrés')">
+                <span class="topic-icon">🌊</span>
+                <h3 class="topic-title">Gestión del Estrés</h3>
+                <p class="topic-description">Estrategias efectivas para manejar situaciones abrumadoras y presión diaria.</p>
+                <p class="topic-preview">"Próximamente disponible..."</p>
+            </div>
+
+            <div class="topic-card" onclick="showComingSoon('autoestima')">
+                <span class="topic-icon">✨</span>
+                <h3 class="topic-title">Autoestima</h3>
+                <p class="topic-description">Construye una relación más positiva y compasiva contigo mismo.</p>
+                <p class="topic-preview">"Próximamente disponible..."</p>
+            </div>
+
+            <div class="topic-card" onclick="showComingSoon('relaciones')">
+                <span class="topic-icon">🤝</span>
+                <h3 class="topic-title">Relaciones</h3>
+                <p class="topic-description">Mejora la comunicación y fortalece tus vínculos personales.</p>
+                <p class="topic-preview">"Próximamente disponible..."</p>
+            </div>
+
+            <div class="topic-card" onclick="showComingSoon('sueño')">
+                <span class="topic-icon">🌙</span>
+                <h3 class="topic-title">Problemas de Sueño</h3>
+                <p class="topic-description">Técnicas para mejorar la calidad de tu descanso y rutinas nocturnas.</p>
+                <p class="topic-preview">"Próximamente disponible..."</p>
+            </div>
+
+            <div class="topic-card" onclick="showComingSoon('motivación')">
+                <span class="topic-icon">🚀</span>
+                <h3 class="topic-title">Motivación</h3>
+                <p class="topic-description">Recupera tu impulso personal y encuentra tu propósito.</p>
+                <p class="topic-preview">"Próximamente disponible..."</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chat Container -->
+    <div class="chat-container" id="chatContainer">
+        <div class="chat-header">
+            <span class="topic-icon" id="chatTopicIcon">🌱</span>
+            <div class="topic-info">
+                <div class="topic-name" id="chatTopicName">Especialista en Ansiedad</div>
+                <div class="topic-subtitle">Todos los tipos de ansiedad en un solo lugar</div>
+            </div>
+        </div>
+
+        <div class="chat-messages" id="chatMessages">
+            <div class="welcome-message" id="welcomeMessage">
+                <div class="welcome-avatar">
+                    <img src="40x40.png" alt="ALMA Avatar" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;" onerror="this.style.display='none'; this.parentElement.innerHTML='🧠';">
+                </div>
+                <div class="welcome-text">
+                    <h2 id="topicWelcomeTitle">Hola, soy tu especialista en ansiedad</h2>
+                    <p id="topicWelcomeText">Me especializo en todos los tipos de ansiedad: social, laboral, nocturna, ataques de pánico, ansiedad por salud y más. <strong>¿Qué tipo de ansiedad sientes o te gustaría contarme cómo se manifiesta en tu caso?</strong></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="input-container">
+            <div class="input-wrapper">
+                <textarea 
+                    class="input-field" 
+                    id="messageInput" 
+                    placeholder="Cuéntame sobre tu ansiedad: ¿es social, laboral, nocturna, ataques de pánico? O simplemente describe cómo te sientes..."
+                    rows="1"
+                ></textarea>
+                <button class="send-button" onclick="sendMessage()">
+                    ➤
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="ansiedad-specialist.js"></script>
+    <script src="anxiety-ui.js"></script>
+    <script src="main-anxiety.js"></script>
+</body>
+</html>
